@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 : Père Noël Not Found 🎅❌</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/404.css">
+</head>
+<body class="page-404">
+    <div class="crt-effect"></div>
+    
+    <div class="container">
+        <header class="error-header">
+            <h1 class="error-title glitch" data-text="404">404</h1>
+            <h2 class="error-subtitle" id="error-message">
+                🎅❌ Père Noël Not Found
+            </h2>
+        </header>
+
+        <main class="error-main">
+            <!-- ASCII Art -->
+            <div class="ascii-art">
+                <pre>
+    🎄
+   ╱◯╲
+  ╱◯◯◯╲
+ ╱◯◯◯◯◯╲
+╱◯◯◯◯◯◯◯╲
+    |||
+    |||
+   ERROR!
+                </pre>
+            </div>
+
+            <!-- Message d'erreur dynamique -->
+            <div class="error-content">
+                <p class="error-description" id="error-description">
+                    Cette page s'est perdue dans la neige...
+                </p>
+            </div>
+
+            <!-- Blague aléatoire -->
+            <div class="joke-section">
+                <h3 class="joke-title">💡 En attendant, une petite blague geek :</h3>
+                <div class="joke-content" id="joke-content">
+                    <p class="joke-text" id="joke-text">Chargement...</p>
+                </div>
+            </div>
+
+            <!-- GIF rigolo -->
+            <div class="gif-section">
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/3o7TKSjRrfIPjeiVyE/giphy.gif" 
+                         alt="404 animé" 
+                         class="error-gif"
+                         onerror="this.style.display='none'">
+                </div>
+            </div>
+
+            <!-- Vidéo YouTube -->
+            <div class="video-section">
+                <h3 class="video-title">🎬 Détends-toi avec cette vidéo :</h3>
+                <div class="video-container" id="video-container">
+                    <iframe 
+                        id="youtube-iframe"
+                        width="560" 
+                        height="315" 
+                        src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0" 
+                        title="YouTube video" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen
+                        loading="lazy">
+                    </iframe>
+                    <!-- Fallback si la vidéo ne charge pas -->
+                    <div class="video-fallback" id="video-fallback" style="display: none;">
+                        <div class="video-fallback-content">
+                            <p class="video-fallback-icon">🔒</p>
+                            <p class="video-fallback-text">
+                                La vidéo ne peut pas être chargée (bloqueur de publicités détecté)
+                            </p>
+                            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="button button--video">
+                                ▶️ Regarder sur YouTube
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bouton retour -->
+            <div class="actions">
+                <a href="index.html" class="button button--large">
+                    🏠 Retour au Calendrier
+                </a>
+            </div>
+
+            <!-- Indice Konami Code -->
+            <div class="hint">
+                <p>💡 Psst... essaie le code Konami ! (↑↑↓↓←→←→BA)</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Easter Egg -->
+    <div class="modal" id="konami-modal">
+        <div class="modal__content modal__content--konami">
+            <button class="modal__close" id="close-modal" aria-label="Fermer">&times;</button>
+            <h2 class="modal__title">🎉 KONAMI CODE ACTIVÉ ! 🎉</h2>
+            <div class="secret-message">
+                <p class="binary-text">01001101 01100101 01110010 01110010 01111001</p>
+                <p class="decoded-text">(Merry en binaire !)</p>
+                <div class="secret-content">
+                    <h3>🎅 Message Secret du Père Noël Geek :</h3>
+                    <p>"Dans le monde du code, comme dans celui des cadeaux, 
+                    c'est l'intention qui compte... mais aussi la qualité du merge ! 🎁"</p>
+                    <p class="signature">- Père Noël, Senior DevOps Engineer au Pôle Nord</p>
+                    <div class="snow-animation"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/404.js"></script>
+</body>
+</html>
+

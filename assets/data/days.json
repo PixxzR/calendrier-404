@@ -1,0 +1,108 @@
+{
+  "days": {
+    "1": {
+      "type": "blague",
+      "blague_id": "dev-noel-1"
+    },
+    "2": {
+      "type": "game",
+      "game": "clicker",
+      "config": {
+        "target": 100,
+        "time": 30,
+        "prize": "pingouin"
+      }
+    },
+    "3": {
+      "type": "quiz",
+      "quiz_id": "opensource-1",
+      "prize": "tux-noel"
+    },
+    "4": {
+      "type": "lottery",
+      "prizes": ["pingouin", "tux-noel", "porte-cles"],
+      "odds": 0.3
+    },
+    "5": {
+      "type": "blague",
+      "blague_id": "geek-noel-2"
+    },
+    "8": {
+      "type": "game",
+      "game": "memory",
+      "config": {
+        "pairs": 6,
+        "prize": "badge-geek"
+      }
+    },
+    "9": {
+      "type": "video",
+      "title": "Les Fails de Noël Tech 🎄💻",
+      "url": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    },
+    "10": {
+      "type": "video",
+      "title": "L'Histoire de Linux en 5 Minutes 🐧",
+      "url": "https://www.youtube.com/embed/yVpbFMhOAwE"
+    },
+    "11": {
+      "type": "blague",
+      "blague_id": "bureau-404-1"
+    },
+    "12": {
+      "type": "lottery",
+      "prizes": ["usb-noel", "badge-geek", "porte-cles"],
+      "odds": 0.25
+    },
+    "15": {
+      "type": "quiz",
+      "quiz_id": "france-travail-1",
+      "prize": "badge-geek"
+    },
+    "16": {
+      "type": "game",
+      "game": "pixelHunt",
+      "config": {
+        "time": 60,
+        "prize": "tux-noel"
+      }
+    },
+    "17": {
+      "type": "blague",
+      "blague_id": "opensource-1"
+    },
+    "18": {
+      "type": "treasure-hunt",
+      "clues": [
+        "🗺️ Premier indice : Cherche près de l'endroit où le café coule à flots...",
+        "🔍 Deuxième indice : Le trésor est caché là où les idées prennent vie sur papier.",
+        "✨ Dernier indice : Regarde derrière le tableau des projets !"
+      ],
+      "prize": "pingouin"
+    },
+    "19": {
+      "type": "lottery",
+      "prizes": ["pingouin", "usb-noel", "badge-geek"],
+      "odds": 0.35
+    },
+    "22": {
+      "type": "quiz",
+      "quiz_id": "interview-michael",
+      "prize": "usb-noel"
+    },
+    "23": {
+      "type": "game",
+      "game": "snake",
+      "config": {
+        "target": 10,
+        "prize": "porte-cles"
+      }
+    },
+    "24": {
+      "type": "final-surprise",
+      "message": "🎉 Bravo ! Vous avez complété le Calendrier de l'Avent Bureau 404 !\n\nMerci d'avoir participé à cette aventure geek.\n\nQue l'esprit de Noël et de l'innovation vous accompagnent toute l'année ! 🎄🤓",
+      "gif": "https://media.giphy.com/media/3o7abA4a0QCXtSxGN2/giphy.gif",
+      "credits": "Créé avec 💚 par le Département Innovation - France Travail"
+    }
+  }
+}

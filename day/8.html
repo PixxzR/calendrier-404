@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 Jour 8 - Calendrier de l'Avent Bureau 404</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/games.css">
+</head>
+<body class="day-page">
+    <!-- Effet neige -->
+    <div class="snow-container" aria-hidden="true"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="day-header">
+            <h1 class="day-title">
+                🎄 Jour <span id="day-number">8</span> 🎄
+            </h1>
+            <p class="day-subtitle">Calendrier de l'Avent Bureau 404</p>
+        </header>
+
+        <!-- Loader animé -->
+        <div class="loader-container" id="loader">
+            <div class="loader-spinner"></div>
+            <p class="loader-text">Chargement du contenu...</p>
+        </div>
+
+        <!-- Contenu principal (chargé dynamiquement) -->
+        <main class="day-content" id="content" style="display: none;">
+            
+            <!-- BLAGUE SECTION -->
+            <div class="content-section content-section--blague" id="blague-section" style="display: none;">
+                <div class="card blague-card">
+                    <div class="blague-icon">😄</div>
+                    <div class="blague-text" id="blague-text"></div>
+                    <div class="blague-image" id="blague-image"></div>
+                </div>
+            </div>
+
+            <!-- GAME SECTION -->
+            <div class="content-section content-section--game" id="game-section" style="display: none;">
+                <div class="card game-card">
+                    <h2 class="game-title" id="game-title">Mini-Jeu</h2>
+                    <div class="game-container" id="game-container">
+                        <!-- Le jeu sera injecté ici -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUIZ SECTION -->
+            <div class="content-section content-section--quiz" id="quiz-section" style="display: none;">
+                <div class="card quiz-card">
+                    <h2 class="quiz-title" id="quiz-title">Quiz</h2>
+                    <div class="quiz-container" id="quiz-container">
+                        <!-- Le quiz sera injecté ici -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOTTERY SECTION -->
+            <div class="content-section content-section--lottery" id="lottery-section" style="display: none;">
+                <div class="card lottery-card">
+                    <h2 class="lottery-title">🎁 Loterie du Jour</h2>
+                    <p class="lottery-description">Choisis une boîte cadeau et tente ta chance !</p>
+                    <div class="lottery-container" id="lottery-container">
+                        <!-- Les boîtes seront injectées ici -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIDEO SECTION -->
+            <div class="content-section content-section--video" id="video-section" style="display: none;">
+                <div class="card video-card">
+                    <h2 class="video-title" id="video-title">Vidéo du Jour</h2>
+                    <div class="video-container" id="video-container">
+                        <!-- La vidéo sera injectée ici -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TREASURE HUNT SECTION -->
+            <div class="content-section content-section--treasure" id="treasure-section" style="display: none;">
+                <div class="card treasure-card">
+                    <h2 class="treasure-title">🗺️ Chasse au Trésor</h2>
+                    <div class="treasure-container" id="treasure-container">
+                        <!-- Les indices seront injectés ici -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- FINAL SURPRISE SECTION -->
+            <div class="content-section content-section--final" id="final-section" style="display: none;">
+                <div class="card final-card">
+                    <h2 class="final-title">🎉 Surprise Finale ! 🎉</h2>
+                    <div class="final-container" id="final-container">
+                        <!-- Le contenu final sera injecté ici -->
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="day-footer">
+            <a href="../index.html" class="button button--back">
+                ← Retour au Calendrier
+            </a>
+        </footer>
+    </div>
+
+    <!-- Modal de gain -->
+    <div class="modal" id="prize-modal">
+        <div class="modal__content modal__content--prize">
+            <button class="modal__close" id="close-prize-modal" aria-label="Fermer">&times;</button>
+            <h2 class="modal__title">🎉 Félicitations ! 🎉</h2>
+            <div class="prize-display">
+                <img src="" alt="" class="prize-image" id="prize-image">
+                <h3 class="prize-name" id="prize-name"></h3>
+                <p class="prize-description" id="prize-description"></p>
+                <div class="prize-instructions">
+                    <p>📸 <strong>Screenshot cette page</strong> et envoie-la dans la discussion d'équipe pour récupérer ton gain !</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/dateCheck.js"></script>
+    <script src="../js/prizeModal.js"></script>
+    <script src="../js/contentLoader.js"></script>
+    <script>
+        // Récupère le numéro du jour depuis le nom du fichier
+        const dayNumber = parseInt(window.location.pathname.match(/\/day\/(\d+)\.html/)?.[1] || 0);
+        
+        // Met à jour l'affichage du numéro
+        const dayNumberEl = document.getElementById('day-number');
+        if (dayNumberEl) {
+            dayNumberEl.textContent = dayNumber;
+        }
+        
+        // Charge le contenu du jour
+        if (window.ContentLoader && dayNumber) {
+            window.ContentLoader.loadDayContent(dayNumber);
+        }
+    </script>
+</body>
+</html>
+

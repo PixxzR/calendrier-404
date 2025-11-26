@@ -1,0 +1,34 @@
+{
+  "dev-noel-1": {
+    "texte": "Pourquoi les devs détestent Noël ?\n\nParce qu'ils passent leur temps à débugger des sapins. 🎄🐛\n\nError: Christmas tree not responding\nTry: git reset --hard HEAD~1",
+    "image": ""
+  },
+  "geek-noel-2": {
+    "texte": "Comment le Père Noël optimise-t-il sa tournée ?\n\nAvec un algorithme de tri par cheminée ! 🎅📦\n\nComplexité : O(n log n)\nOù n = nombre de maisons à visiter\n\nPS : Il utilise aussi un cache Redis pour les cookies 🍪",
+    "image": ""
+  },
+  "bureau-404-1": {
+    "texte": "Quelle est la différence entre un sapin de Noël et un bug en production ?\n\nLe sapin, on l'enlève après les fêtes. 🎄🔥\n\nLe bug, lui, devient une feature documentée.\n\n// TODO: Fix this after holidays\n// Status: Won't fix - It's a feature now",
+    "image": ""
+  },
+  "opensource-1": {
+    "texte": "Pourquoi le Père Noël utilise-t-il Git ?\n\nPour faire des commits de cadeaux ! 🎁\n\ngit commit -m \"Ho Ho Ho: Added presents for good devs\"\ngit push origin north-pole\n\nMais attention aux conflicts de merge avec le Père Fouettard !",
+    "image": ""
+  },
+  "innovation-1": {
+    "texte": "Le Père Noël a corrigé tous ses bugs...\n\nMaintenant sa liste est en mode 'Nice' uniquement ! ✨\n\nNaughty List : []\nNice List : [...devs]\n\nVersion : 2025.12.0\nStatus : Production Ready 🚀",
+    "image": ""
+  },
+  "linux-noel": {
+    "texte": "Pourquoi Linux est le meilleur système pour Noël ?\n\nParce que Windows a trop de fenêtres ouvertes,\net macOS coûte plus cher que les cadeaux ! 🐧💚\n\nsudo apt install christmas-spirit\n\nReading package lists... Done\nChristmas spirit successfully installed! 🎄",
+    "image": ""
+  },
+  "code-cadeau": {
+    "texte": "Quelle est la différence entre un cadeau de Noël et du code legacy ?\n\nLe cadeau, tu sais ce qu'il y a dedans après l'avoir ouvert. 🎁📦\n\n/* Code legacy */\nfunction mystery() {\n  // Nobody knows what this does\n  // But it works\n  // Don't touch it\n  return \"¯\\_(ツ)_/¯\";\n}",
+    "image": ""
+  },
+  "merge-noel": {
+    "texte": "Le pire moment pour un dev pendant les fêtes ?\n\nQuand tu dois merger la branche 'christmas-refactor'\navant le 25 décembre ! 😱🎄\n\nConflicts: 247 files\nPanic level: MAXIMUM\n\nMerry Mergemas! 🎅⚔️",
+    "image": ""
+  }
+}

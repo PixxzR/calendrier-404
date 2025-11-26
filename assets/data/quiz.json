@@ -1,0 +1,59 @@
+{
+  "opensource-1": {
+    "titre": "Quiz Open Source de Noël 🎁🐧",
+    "questions": [
+      {
+        "question": "Quel est le langage de programmation créé par Guido van Rossum en 1991 ?",
+        "options": ["Python", "Ruby", "Perl", "Java"],
+        "correct": 0
+      },
+      {
+        "question": "Quel système d'exploitation open source utilise le pingouin Tux comme mascotte ?",
+        "options": ["FreeBSD", "Ubuntu", "Linux", "Android"],
+        "correct": 2
+      },
+      {
+        "question": "Quelle plateforme d'hébergement de code utilise Git et est la plus populaire ?",
+        "options": ["GitLab", "Bitbucket", "GitHub", "SourceForge"],
+        "correct": 2
+      }
+    ],
+    "prize": "tux-noel",
+    "passScore": 2
+  },
+  "france-travail-1": {
+    "titre": "Quiz Innovation France Travail 🚀💡",
+    "questions": [
+      {
+        "question": "Dans quel bureau se trouve l'équipe Innovation ?",
+        "options": ["Bureau 200", "Bureau 404", "Bureau 101", "Bureau 303"],
+        "correct": 1
+      },
+      {
+        "question": "Quel est l'objectif principal du Département Innovation ?",
+        "options": [
+          "Créer des outils numériques pour faciliter l'accompagnement",
+          "Organiser des fêtes de Noël",
+          "Gérer les réseaux sociaux",
+          "Former les conseillers à Excel"
+        ],
+        "correct": 0
+      }
+    ],
+    "prize": "badge-geek",
+    "passScore": 2
+  },
+  "interview-michael": {
+    "titre": "Quiz Spécial : Interview Équipe 🎤✨",
+    "description": "Ce quiz sera rempli avec les réponses de l'interview d'un membre de l'équipe !",
+    "questions": [
+      {
+        "question": "[À COMPLÉTER] Quel est le langage de programmation préféré de notre collègue ?",
+        "options": ["JavaScript", "Python", "Java", "C++"],
+        "correct": 0
+      }
+    ],
+    "prize": "usb-noel",
+    "passScore": 1
+  }
+}
