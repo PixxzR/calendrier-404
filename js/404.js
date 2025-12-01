@@ -288,86 +288,12 @@
     }
 
     /**
-     * Vérifie si la vidéo YouTube peut être chargée
-     * Affiche un fallback si elle est bloquée
-     */
-    function checkVideoLoad() {
-        const iframe = document.getElementById('youtube-iframe');
-        const fallback = document.getElementById('video-fallback');
-        
-        if (!iframe || !fallback) return;
-
-        let hasLoaded = false;
-        let checkCount = 0;
-        const maxChecks = 10; // Vérifie pendant 5 secondes (10 * 500ms)
-
-        // Écoute l'événement load de l'iframe
-        iframe.addEventListener('load', () => {
-            hasLoaded = true;
-            // Vérifie après un court délai si l'iframe a vraiment du contenu
-            setTimeout(() => {
-                if (iframe.offsetHeight > 0) {
-                    hasLoaded = true;
-                } else {
-                    // L'iframe a "chargé" mais n'a pas de contenu visible
-                    showVideoFallback();
-                }
-            }, 1000);
-        });
-
-        // Écoute les erreurs
-        iframe.addEventListener('error', () => {
-            showVideoFallback();
-        });
-
-        // Vérifie périodiquement si l'iframe a du contenu
-        const checkInterval = setInterval(() => {
-            checkCount++;
-            
-            // Si l'iframe a une hauteur, elle a probablement chargé
-            if (iframe.offsetHeight > 100) {
-                hasLoaded = true;
-                clearInterval(checkInterval);
-                return;
-            }
-
-            // Si on a vérifié assez de fois et que ça n'a toujours pas chargé
-            if (checkCount >= maxChecks && !hasLoaded) {
-                clearInterval(checkInterval);
-                showVideoFallback();
-            }
-        }, 500);
-
-        // Timeout de sécurité après 6 secondes
-        setTimeout(() => {
-            clearInterval(checkInterval);
-            if (!hasLoaded && iframe.offsetHeight < 100) {
-                showVideoFallback();
-            }
-        }, 6000);
-    }
-
-    /**
-     * Affiche le fallback de la vidéo
-     */
-    function showVideoFallback() {
-        const iframe = document.getElementById('youtube-iframe');
-        const fallback = document.getElementById('video-fallback');
-        
-        if (iframe && fallback) {
-            iframe.style.display = 'none';
-            fallback.style.display = 'flex';
-        }
-    }
-
-    /**
      * Initialisation de la page 404
      */
     function init() {
         updateErrorMessage();
         loadRandomJoke();
         initKonamiCode();
-        checkVideoLoad();
 
         // Message dans la console
         console.log('%c🎄 404 : Père Noël Not Found', 

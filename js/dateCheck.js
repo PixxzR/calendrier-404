@@ -274,6 +274,14 @@
     }
 
     /**
+     * Alias public pour getDayNumberFromURL (utilisé par les jeux)
+     * @returns {number|null}
+     */
+    function getDayNumber() {
+        return getDayNumberFromURL();
+    }
+
+    /**
      * Auto-initialise si on est sur une page de jour
      */
     function autoInit() {
@@ -288,6 +296,7 @@
         checkDayAccess,
         initDayCheck,
         getDayNumberFromURL,
+        getDayNumber,
         redirectTo404,
         showBanner
     };

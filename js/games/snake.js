@@ -28,6 +28,24 @@
      * @param {Object} config - Configuration {target, prize}
      */
     function initSnake(config) {
+        // Vérifie l'authentification
+        if (!window.Auth || !window.Auth.isAuthenticated()) {
+            console.error('❌ Non authentifié');
+            window.location.href = '/login.html';
+            return;
+        }
+
+        const currentUser = window.Auth.getCurrentUser();
+        const dayNumber = window.DateCheck ? window.DateCheck.getDayNumber() : null;
+
+        // Vérifie si le joueur peut jouer
+        if (dayNumber && window.GameTracker && window.AlreadyPlayedModal) {
+            const canPlay = window.AlreadyPlayedModal.checkAndShow(currentUser, dayNumber, 'snake');
+            if (!canPlay) {
+                return;
+            }
+        }
+
         targetScore = config.target || 10;
         prizeId = config.prize;
         score = 0;
@@ -386,6 +404,18 @@
     function gameOver(won) {
         isGameActive = false;
         clearInterval(gameLoop);
+
+        // Enregistre le résultat
+        if (window.Auth && window.GameTracker && window.DateCheck) {
+            const currentUser = window.Auth.getCurrentUser();
+            const dayNumber = window.DateCheck.getDayNumber();
+            
+            if (currentUser && dayNumber) {
+                const result = won ? 'win' : 'lose';
+                const prize = won ? prizeId : null;
+                window.GameTracker.recordGame(currentUser, dayNumber, 'snake', result, score, prize);
+            }
+        }
 
         // Overlay semi-transparent
         ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';

@@ -19,6 +19,24 @@
      * @param {Object} lotteryConfig - Configuration {prizes, odds}
      */
     async function initLottery(lotteryConfig) {
+        // Vérifie l'authentification
+        if (!window.Auth || !window.Auth.isAuthenticated()) {
+            console.error('❌ Non authentifié');
+            window.location.href = '/login.html';
+            return;
+        }
+
+        const currentUser = window.Auth.getCurrentUser();
+        const dayNumber = window.DateCheck ? window.DateCheck.getDayNumber() : null;
+
+        // Vérifie si le joueur peut jouer
+        if (dayNumber && window.GameTracker && window.AlreadyPlayedModal) {
+            const canPlay = window.AlreadyPlayedModal.checkAndShow(currentUser, dayNumber, 'lottery');
+            if (!canPlay) {
+                return;
+            }
+        }
+
         config = lotteryConfig;
         hasPlayed = false;
         selectedBox = null;
@@ -156,6 +174,26 @@
     async function showResult() {
         const resultDiv = document.getElementById('lottery-result');
         const isWinner = selectedBox === winningBox;
+
+        // Enregistre le résultat
+        if (window.Auth && window.GameTracker && window.DateCheck) {
+            const currentUser = window.Auth.getCurrentUser();
+            const dayNumber = window.DateCheck.getDayNumber();
+            
+            if (currentUser && dayNumber) {
+                // Pour lottery, on enregistre avant de connaître le prize
+                const result = isWinner ? 'win' : 'lose';
+                const score = isWinner ? 1 : 0;
+                
+                if (isWinner) {
+                    // On attend de connaître le prize
+                    const prizeId = await selectRandomPrize();
+                    window.GameTracker.recordGame(currentUser, dayNumber, 'lottery', result, score, prizeId);
+                } else {
+                    window.GameTracker.recordGame(currentUser, dayNumber, 'lottery', result, score, null);
+                }
+            }
+        }
 
         if (isWinner) {
             // Tire un gain aléatoire parmi les prizes

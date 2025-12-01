@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>👑 Panel Admin - Calendrier Bureau 404</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <style>
+        /* === Styles spécifiques au panel admin === */
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+        }
+
+        .admin-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-xl) 0;
+        }
+
+        .admin-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--geek-purple-bright), var(--geek-cyan-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--spacing-sm);
+            filter: drop-shadow(0 0 10px rgba(156, 39, 176, 0.5));
+        }
+
+        .admin-subtitle {
+            color: var(--geek-cyan);
+            font-size: 1.1rem;
+        }
+
+        .admin-section {
+            background: linear-gradient(135deg, var(--dark-gray), var(--medium-gray));
+            border: 2px solid;
+            border-image: linear-gradient(135deg, var(--geek-purple), var(--geek-cyan)) 1;
+            border-radius: 12px;
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .admin-section__title {
+            font-size: 1.5rem;
+            color: var(--geek-cyan);
+            margin-bottom: var(--spacing-lg);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--terminal-black), var(--dark-gray));
+            border: 2px solid var(--geek-cyan);
+            border-radius: 8px;
+            padding: var(--spacing-lg);
+            text-align: center;
+            transition: all var(--transition-normal);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0, 255, 255, 0.3);
+            border-color: var(--geek-cyan-bright);
+        }
+
+        .stat-card__icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-card__value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--geek-cyan-bright);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .stat-card__label {
+            font-size: 0.9rem;
+            color: var(--light-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-card--small {
+            padding: var(--spacing-md);
+        }
+
+        .stat-card--small .stat-card__value {
+            font-size: 1.5rem;
+        }
+
+        .stat-card--highlight {
+            border-color: var(--noel-green);
+            background: linear-gradient(135deg, rgba(56, 142, 60, 0.2), var(--dark-gray));
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .admin-table thead {
+            background: var(--terminal-black);
+            border-bottom: 2px solid var(--geek-cyan);
+        }
+
+        .admin-table th {
+            padding: var(--spacing-md);
+            text-align: left;
+            color: var(--geek-cyan);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.8rem;
+        }
+
+        .admin-table td {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-bottom: 1px solid var(--medium-gray);
+            color: var(--ascii-white);
+        }
+
+        .admin-table tbody tr:hover {
+            background: rgba(0, 255, 255, 0.05);
+        }
+
+        .day-cell {
+            color: var(--geek-cyan);
+            font-weight: bold;
+        }
+
+        .game-cell {
+            font-family: monospace;
+            color: var(--geek-purple);
+        }
+
+        .result-win {
+            color: var(--noel-green-bright);
+            font-weight: bold;
+        }
+
+        .result-lose {
+            color: var(--noel-red);
+            font-weight: bold;
+        }
+
+        .score-cell {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .prize-cell {
+            color: var(--noel-green);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            max-height: 600px;
+            overflow-y: auto;
+            border-radius: 8px;
+            border: 1px solid var(--medium-gray);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-label {
+            display: block;
+            color: var(--noel-green-bright);
+            font-weight: bold;
+            margin-bottom: var(--spacing-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.9rem;
+        }
+
+        .form-select {
+            width: 100%;
+            max-width: 400px;
+            padding: var(--spacing-md);
+            background: linear-gradient(135deg, var(--terminal-black), var(--dark-gray));
+            border: 2px solid var(--geek-cyan);
+            border-radius: 8px;
+            color: var(--ascii-white);
+            font-family: 'Courier New', Monaco, monospace;
+            font-size: 1rem;
+            transition: all var(--transition-normal);
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--noel-green-bright);
+            box-shadow: 0 0 20px rgba(56, 142, 60, 0.3);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .admin-btn {
+            padding: var(--spacing-md) var(--spacing-lg);
+            border: 2px solid;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-family: 'Courier New', Monaco, monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .admin-btn--primary {
+            background: linear-gradient(135deg, var(--geek-cyan), var(--geek-cyan-bright));
+            border-color: var(--ascii-white);
+            color: var(--terminal-black);
+        }
+
+        .admin-btn--primary:hover {
+            background: linear-gradient(135deg, var(--noel-green), var(--noel-green-bright));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 255, 255, 0.4);
+        }
+
+        .admin-btn--danger {
+            background: linear-gradient(135deg, var(--noel-red), var(--noel-red-dark));
+            border-color: var(--ascii-white);
+            color: var(--ascii-white);
+        }
+
+        .admin-btn--danger:hover {
+            background: linear-gradient(135deg, var(--noel-red-dark), var(--terminal-black));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(211, 47, 47, 0.6);
+        }
+
+        .admin-btn--secondary {
+            background: linear-gradient(135deg, var(--dark-gray), var(--medium-gray));
+            border-color: var(--geek-cyan);
+            color: var(--ascii-white);
+        }
+
+        .admin-btn--secondary:hover {
+            border-color: var(--geek-cyan-bright);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 255, 255, 0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--light-gray);
+        }
+
+        .empty-state p {
+            margin-top: var(--spacing-md);
+            font-size: 1.1rem;
+        }
+
+        @keyframes toast-slide-in {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes toast-slide-out {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-container {
+                padding: var(--spacing-md);
+            }
+
+            .admin-section {
+                padding: var(--spacing-md);
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .admin-btn {
+                width: 100%;
+            }
+
+            .admin-table {
+                font-size: 0.8rem;
+            }
+
+            .admin-table th,
+            .admin-table td {
+                padding: var(--spacing-xs);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Effet neige en arrière-plan -->
+    <div class="snow-container" aria-hidden="true"></div>
+
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1 class="admin-title">👑 Panel Administrateur</h1>
+            <p class="admin-subtitle">Calendrier de l'Avent Bureau 404 - Dashboard</p>
+        </div>
+
+        <!-- Section : Statistiques globales -->
+        <section class="admin-section">
+            <h2 class="admin-section__title">
+                📊 Vue d'ensemble
+            </h2>
+            <div id="global-stats">
+                <!-- Les stats seront injectées par JS -->
+                <div class="empty-state">
+                    <p>Chargement des statistiques...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section : Historique par joueur -->
+        <section class="admin-section">
+            <h2 class="admin-section__title">
+                👤 Historique d'un joueur
+            </h2>
+
+            <div class="form-group">
+                <label for="player-select" class="form-label">Sélectionne un joueur</label>
+                <select id="player-select" class="form-select">
+                    <option value="">-- Choisir un joueur --</option>
+                    <!-- Les options seront ajoutées par JS -->
+                </select>
+            </div>
+
+            <div id="player-stats">
+                <div class="empty-state">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">👤</div>
+                    <p>Sélectionne un joueur pour voir son historique</p>
+                </div>
+            </div>
+
+            <div class="btn-group" style="margin-top: var(--spacing-lg);">
+                <button id="reset-player-btn" class="admin-btn admin-btn--danger">
+                    🗑️ Réinitialiser ce joueur
+                </button>
+            </div>
+        </section>
+
+        <!-- Section : Export & Backup -->
+        <section class="admin-section">
+            <h2 class="admin-section__title">
+                💾 Export & Sauvegarde
+            </h2>
+
+            <p style="color: var(--light-gray); margin-bottom: var(--spacing-lg);">
+                Exporte les données pour analyse ou crée un backup complet du système.
+            </p>
+
+            <div class="btn-group">
+                <button id="export-csv-btn" class="admin-btn admin-btn--primary">
+                    📄 Télécharger CSV
+                </button>
+                <button id="export-backup-btn" class="admin-btn admin-btn--secondary">
+                    💾 Créer un backup JSON
+                </button>
+                <button id="import-backup-btn" class="admin-btn admin-btn--secondary">
+                    📥 Restaurer un backup
+                </button>
+                <input type="file" id="import-backup-input" accept=".json" style="display: none;" />
+            </div>
+        </section>
+
+        <!-- Section : Outils admin -->
+        <section class="admin-section">
+            <h2 class="admin-section__title">
+                🛠️ Outils avancés
+            </h2>
+
+            <p style="color: var(--noel-red); margin-bottom: var(--spacing-lg); font-weight: bold;">
+                ⚠️ Attention : ces actions sont irréversibles !
+            </p>
+
+            <div class="btn-group">
+                <button id="refresh-btn" class="admin-btn admin-btn--secondary">
+                    🔄 Rafraîchir les données
+                </button>
+                <button id="reset-all-btn" class="admin-btn admin-btn--danger">
+                    💥 TOUT RÉINITIALISER
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/gameTracker.js"></script>
+    <script src="js/userHeader.js"></script>
+    <script src="js/admin.js"></script>
+
+    <!-- Effet neige -->
+    <script>
+        (function() {
+            const snowContainer = document.querySelector('.snow-container');
+            if (!snowContainer) return;
+
+            const snowflakeChars = ['❄', '❅', '❆', '*'];
+            const snowflakeCount = 30;
+
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                snowflake.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+                snowContainer.appendChild(snowflake);
+            }
+        })();
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+

@@ -180,3 +180,9 @@ canvas.toBlob(blob => {
 
 **Bon courage pour la préparation des assets ! 🎨🎄**
 
+
+
+
+
+
+

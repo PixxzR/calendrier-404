@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎅 Connexion - Calendrier Bureau 404</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <style>
+        /* Styles spécifiques à la page de login */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md);
+        }
+
+        .login-card {
+            background: linear-gradient(135deg, var(--dark-gray), var(--medium-gray), var(--dark-gray));
+            border: 3px solid;
+            border-image: linear-gradient(135deg, var(--noel-red), var(--geek-cyan), var(--noel-green)) 1;
+            border-radius: 16px;
+            padding: var(--spacing-xl);
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 
+                0 0 50px var(--geek-cyan),
+                0 0 100px rgba(0, 255, 255, 0.3),
+                var(--shadow-xl),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: card-appear 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes card-appear {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(30px);
+            }
+            70% {
+                transform: scale(1.05) translateY(-5px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.1), transparent 70%);
+            pointer-events: none;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .login-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--noel-red-bright), var(--geek-cyan), var(--noel-green-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--spacing-sm);
+            filter: drop-shadow(0 0 10px rgba(211, 47, 47, 0.5));
+        }
+
+        .login-subtitle {
+            color: var(--geek-cyan);
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .form-label {
+            color: var(--noel-green-bright);
+            font-weight: bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-select,
+        .form-input {
+            padding: var(--spacing-md);
+            background: linear-gradient(135deg, var(--terminal-black), var(--dark-gray));
+            border: 2px solid var(--geek-cyan);
+            border-radius: 8px;
+            color: var(--ascii-white);
+            font-family: 'Courier New', Monaco, monospace;
+            font-size: 1rem;
+            transition: all var(--transition-normal);
+            box-shadow: 
+                inset 0 2px 4px rgba(0, 0, 0, 0.5),
+                0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .form-select:focus,
+        .form-input:focus {
+            outline: none;
+            border-color: var(--noel-green-bright);
+            box-shadow: 
+                inset 0 2px 4px rgba(0, 0, 0, 0.5),
+                0 0 20px var(--noel-green),
+                0 0 40px rgba(56, 142, 60, 0.3);
+        }
+
+        .form-select option {
+            background: var(--dark-gray);
+            color: var(--ascii-white);
+        }
+
+        .form-input::placeholder {
+            color: var(--light-gray);
+            opacity: 0.7;
+        }
+
+        .admin-hint {
+            font-size: 0.85rem;
+            color: var(--light-gray);
+            font-style: italic;
+            margin-top: -8px;
+        }
+
+        .login-button {
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: linear-gradient(135deg, var(--noel-red), var(--noel-red-dark));
+            color: var(--ascii-white);
+            border: 2px solid var(--geek-cyan);
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            box-shadow: 
+                0 4px 0 var(--noel-green),
+                var(--glow-cyan),
+                var(--shadow-md);
+            position: relative;
+            top: 0;
+            letter-spacing: 0.05em;
+            margin-top: var(--spacing-md);
+        }
+
+        .login-button:hover {
+            background: linear-gradient(135deg, var(--noel-green-bright), var(--noel-green));
+            top: 2px;
+            box-shadow: 
+                0 2px 0 var(--noel-red),
+                0 0 30px var(--noel-green),
+                var(--shadow-lg);
+            transform: scale(1.02);
+        }
+
+        .login-button:active {
+            top: 4px;
+            box-shadow: 
+                0 0 20px var(--geek-cyan),
+                var(--shadow-sm);
+            transform: scale(0.98);
+        }
+
+        .login-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            top: 0;
+            transform: none;
+        }
+
+        .message {
+            padding: var(--spacing-md);
+            border-radius: 8px;
+            border: 2px solid;
+            text-align: center;
+            font-weight: bold;
+            margin-top: var(--spacing-md);
+            animation: message-slide 0.3s ease-out;
+        }
+
+        @keyframes message-slide {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message--success {
+            background: linear-gradient(135deg, rgba(56, 142, 60, 0.2), rgba(76, 175, 80, 0.2));
+            border-color: var(--noel-green-bright);
+            color: var(--noel-green-bright);
+            box-shadow: 0 0 20px rgba(56, 142, 60, 0.3);
+        }
+
+        .message--error {
+            background: linear-gradient(135deg, rgba(211, 47, 47, 0.2), rgba(183, 28, 28, 0.2));
+            border-color: var(--noel-red-bright);
+            color: var(--noel-red-bright);
+            box-shadow: 0 0 20px rgba(211, 47, 47, 0.3);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: var(--spacing-lg);
+            font-size: 0.9rem;
+        }
+
+        .back-link a {
+            color: var(--geek-cyan);
+            text-decoration: underline;
+            transition: all var(--transition-fast);
+        }
+
+        .back-link a:hover {
+            color: var(--geek-cyan-bright);
+            text-shadow: 0 0 10px var(--geek-cyan);
+        }
+
+        /* Animation pour les flocons */
+        .snow-container {
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Effet neige en arrière-plan -->
+    <div class="snow-container" aria-hidden="true"></div>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1 class="login-title">🎄 Connexion Bureau 404 🤓</h1>
+                <p class="login-subtitle">Identifie-toi pour accéder au calendrier</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username" class="form-label">👤 Qui es-tu ?</label>
+                    <select id="username" name="username" class="form-select" required>
+                        <option value="">-- Sélectionne ton nom --</option>
+                        <!-- Les options seront ajoutées par JS -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword" class="form-label">👑 Code Admin (optionnel)</label>
+                    <input 
+                        type="password" 
+                        id="adminPassword" 
+                        name="adminPassword" 
+                        class="form-input"
+                        placeholder="Laisse vide si tu n'es pas admin"
+                        autocomplete="off"
+                    />
+                    <div class="admin-hint">
+                        💡 Réservé aux administrateurs uniquement
+                    </div>
+                </div>
+
+                <button type="submit" class="login-button" id="loginButton">
+                    🎅 Entrer
+                </button>
+
+                <div id="message" style="display: none;"></div>
+            </form>
+
+            <div class="back-link">
+                <a href="/index.html">← Retour au calendrier</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script>
+        (function() {
+            'use strict';
+
+            const form = document.getElementById('loginForm');
+            const usernameSelect = document.getElementById('username');
+            const adminPasswordInput = document.getElementById('adminPassword');
+            const loginButton = document.getElementById('loginButton');
+            const messageDiv = document.getElementById('message');
+
+            // Rempli le dropdown avec la liste des joueurs
+            function populatePlayersList() {
+                const players = Auth.getPlayersList();
+                players.forEach(player => {
+                    const option = document.createElement('option');
+                    option.value = player;
+                    option.textContent = player;
+                    usernameSelect.appendChild(option);
+                });
+            }
+
+            // Affiche un message
+            function showMessage(text, type = 'success') {
+                messageDiv.textContent = text;
+                messageDiv.className = `message message--${type}`;
+                messageDiv.style.display = 'block';
+            }
+
+            // Cache le message
+            function hideMessage() {
+                messageDiv.style.display = 'none';
+            }
+
+            // Gère la soumission du formulaire
+            function handleSubmit(event) {
+                event.preventDefault();
+                hideMessage();
+
+                const username = usernameSelect.value;
+                const adminPassword = adminPasswordInput.value.trim();
+
+                // Validation côté client
+                if (!username) {
+                    showMessage('Merci de sélectionner ton nom 😊', 'error');
+                    return;
+                }
+
+                // Désactive le bouton pendant le traitement
+                loginButton.disabled = true;
+                loginButton.textContent = '⏳ Connexion...';
+
+                // Simule un petit délai pour l'effet
+                setTimeout(() => {
+                    const result = Auth.login(username, adminPassword);
+
+                    if (result.success) {
+                        showMessage(result.message, 'success');
+                        
+                        // Redirige après un court délai
+                        setTimeout(() => {
+                            // Vérifie s'il y a une redirection en attente
+                            if (!Auth.handlePostLoginRedirect()) {
+                                // Sinon, va à la page d'accueil
+                                window.location.href = '/index.html';
+                            }
+                        }, 1000);
+                    } else {
+                        showMessage(result.message, 'error');
+                        loginButton.disabled = false;
+                        loginButton.textContent = '🎅 Entrer';
+                    }
+                }, 300);
+            }
+
+            // Vérifie si déjà connecté
+            function checkExistingAuth() {
+                if (Auth.isAuthenticated()) {
+                    console.log('Déjà authentifié, redirection...');
+                    // Si déjà connecté, redirige vers la page d'accueil
+                    if (!Auth.handlePostLoginRedirect()) {
+                        window.location.href = '/index.html';
+                    }
+                }
+            }
+
+            // Initialisation
+            function init() {
+                checkExistingAuth();
+                populatePlayersList();
+                form.addEventListener('submit', handleSubmit);
+
+                // Easter egg: Konami code pour auto-remplir admin password
+                let konamiCode = [];
+                const konamiTarget = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+                
+                document.addEventListener('keydown', (e) => {
+                    konamiCode.push(e.key);
+                    konamiCode = konamiCode.slice(-konamiTarget.length);
+                    
+                    if (konamiCode.join(',') === konamiTarget.join(',')) {
+                        adminPasswordInput.value = '404-noel-2024';
+                        adminPasswordInput.type = 'text';
+                        showMessage('🎮 Konami Code activé ! Password admin révélé !', 'success');
+                        setTimeout(() => {
+                            adminPasswordInput.type = 'password';
+                        }, 2000);
+                    }
+                });
+
+                console.log('%c🎄 Page de login chargée', 'color: #388E3C; font-weight: bold;');
+                console.log('%c💡 Astuce : Konami Code pour révéler le password admin 😉', 'color: #9C27B0; font-style: italic;');
+            }
+
+            // Démarre quand le DOM est prêt
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+            // Crée l'effet neige
+            function createSnowflakes() {
+                const snowContainer = document.querySelector('.snow-container');
+                if (!snowContainer) return;
+
+                const snowflakeChars = ['❄', '❅', '❆', '*'];
+                const snowflakeCount = 30;
+
+                for (let i = 0; i < snowflakeCount; i++) {
+                    const snowflake = document.createElement('div');
+                    snowflake.className = 'snowflake';
+                    snowflake.textContent = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+                    snowflake.style.left = Math.random() * 100 + '%';
+                    snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                    snowflake.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                    snowflake.style.animationDelay = Math.random() * 5 + 's';
+                    snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+                    snowContainer.appendChild(snowflake);
+                }
+            }
+
+            createSnowflakes();
+        })();
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+

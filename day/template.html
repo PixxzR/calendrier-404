@@ -125,10 +125,25 @@
         </div>
     </div>
 
-    <!-- Scripts -->
+    <!-- Scripts d'authentification et tracking -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/gameTracker.js"></script>
+    <script src="../js/alreadyPlayedModal.js"></script>
+    <script src="../js/userHeader.js"></script>
+    
+    <!-- Scripts de contenu et jeux -->
     <script src="../js/dateCheck.js"></script>
     <script src="../js/prizeModal.js"></script>
     <script src="../js/contentLoader.js"></script>
+    
+    <!-- Scripts des jeux (chargés selon le type de contenu) -->
+    <script src="../js/games/clicker.js"></script>
+    <script src="../js/games/memory.js"></script>
+    <script src="../js/games/snake.js"></script>
+    <script src="../js/games/pixelHunt.js"></script>
+    <script src="../js/games/quiz.js"></script>
+    <script src="../js/lottery.js"></script>
+    
     <script>
         // Récupère le numéro du jour depuis le nom du fichier
         const dayNumber = parseInt(window.location.pathname.match(/\/day\/(\d+)\.html/)?.[1] || 0);

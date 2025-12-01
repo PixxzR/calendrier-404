@@ -20,6 +20,24 @@
      * @param {Object} config - Configuration {target, time, prize}
      */
     function initClicker(config) {
+        // Vérifie l'authentification
+        if (!window.Auth || !window.Auth.isAuthenticated()) {
+            console.error('❌ Non authentifié');
+            window.location.href = '/login.html';
+            return;
+        }
+
+        const currentUser = window.Auth.getCurrentUser();
+        const dayNumber = window.DateCheck ? window.DateCheck.getDayNumber() : null;
+
+        // Vérifie si le joueur peut jouer
+        if (dayNumber && window.GameTracker && window.AlreadyPlayedModal) {
+            const canPlay = window.AlreadyPlayedModal.checkAndShow(currentUser, dayNumber, 'clicker');
+            if (!canPlay) {
+                return; // La modale "Déjà joué" est affichée
+            }
+        }
+
         targetClicks = config.target || 100;
         timeRemaining = config.time || 30;
         prizeId = config.prize;
@@ -282,6 +300,18 @@
 
         const canvas = document.getElementById('clicker-canvas');
         const ctx = canvas.getContext('2d');
+
+        // Enregistre le résultat
+        if (window.Auth && window.GameTracker && window.DateCheck) {
+            const currentUser = window.Auth.getCurrentUser();
+            const dayNumber = window.DateCheck.getDayNumber();
+            
+            if (currentUser && dayNumber) {
+                const result = won ? 'win' : 'lose';
+                const prize = won ? prizeId : null;
+                window.GameTracker.recordGame(currentUser, dayNumber, 'clicker', result, clickCount, prize);
+            }
+        }
 
         // Efface le canvas
         ctx.clearRect(0, 0, canvas.width, canvas.height);

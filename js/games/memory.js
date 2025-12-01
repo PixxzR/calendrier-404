@@ -24,6 +24,24 @@
      * @param {Object} config - Configuration {pairs, prize}
      */
     function initMemory(config) {
+        // Vérifie l'authentification
+        if (!window.Auth || !window.Auth.isAuthenticated()) {
+            console.error('❌ Non authentifié');
+            window.location.href = '/login.html';
+            return;
+        }
+
+        const currentUser = window.Auth.getCurrentUser();
+        const dayNumber = window.DateCheck ? window.DateCheck.getDayNumber() : null;
+
+        // Vérifie si le joueur peut jouer
+        if (dayNumber && window.GameTracker && window.AlreadyPlayedModal) {
+            const canPlay = window.AlreadyPlayedModal.checkAndShow(currentUser, dayNumber, 'memory');
+            if (!canPlay) {
+                return;
+            }
+        }
+
         totalPairs = config.pairs || 6;
         prizeId = config.prize;
         matchedPairs = 0;
@@ -179,6 +197,16 @@
      * Termine le jeu
      */
     function endGame() {
+        // Enregistre le résultat (toujours une victoire pour Memory)
+        if (window.Auth && window.GameTracker && window.DateCheck) {
+            const currentUser = window.Auth.getCurrentUser();
+            const dayNumber = window.DateCheck.getDayNumber();
+            
+            if (currentUser && dayNumber) {
+                window.GameTracker.recordGame(currentUser, dayNumber, 'memory', 'win', moveCount, prizeId);
+            }
+        }
+
         setTimeout(() => {
             // Crée des confettis
             if (window.createConfetti) {

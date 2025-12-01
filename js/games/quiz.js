@@ -18,6 +18,24 @@
      * @param {Object} quiz - Données du quiz
      */
     function initQuiz(quiz) {
+        // Vérifie l'authentification
+        if (!window.Auth || !window.Auth.isAuthenticated()) {
+            console.error('❌ Non authentifié');
+            window.location.href = '/login.html';
+            return;
+        }
+
+        const currentUser = window.Auth.getCurrentUser();
+        const dayNumber = window.DateCheck ? window.DateCheck.getDayNumber() : null;
+
+        // Vérifie si le joueur peut jouer
+        if (dayNumber && window.GameTracker && window.AlreadyPlayedModal) {
+            const canPlay = window.AlreadyPlayedModal.checkAndShow(currentUser, dayNumber, 'quiz');
+            if (!canPlay) {
+                return;
+            }
+        }
+
         quizData = quiz;
         currentQuestion = 0;
         userAnswers = [];
@@ -190,6 +208,18 @@
         const totalQuestions = quizData.questions.length;
         const percentage = Math.round((score / totalQuestions) * 100);
         const passed = score >= quizData.passScore;
+
+        // Enregistre le résultat
+        if (window.Auth && window.GameTracker && window.DateCheck) {
+            const currentUser = window.Auth.getCurrentUser();
+            const dayNumber = window.DateCheck.getDayNumber();
+            
+            if (currentUser && dayNumber) {
+                const result = passed ? 'win' : 'lose';
+                const prize = passed ? quizData.prize : null;
+                window.GameTracker.recordGame(currentUser, dayNumber, 'quiz', result, score, prize);
+            }
+        }
 
         container.innerHTML = `
             <div class="quiz-result">
