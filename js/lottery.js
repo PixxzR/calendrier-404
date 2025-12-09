@@ -295,10 +295,17 @@
             const gainsResponse = await fetch('../assets/data/gains.json');
             const gains = await gainsResponse.json();
 
-            // Filtre les gains disponibles (stock > 0) et présents dans la config
-            const availablePrizes = config.prizes.filter(prizeId => {
-                return gains[prizeId] && gains[prizeId].stock > 0;
-            });
+            // Filtre les gains disponibles (stock réel > 0) et présents dans la config
+            const availablePrizes = [];
+            
+            for (const prizeId of config.prizes) {
+                if (gains[prizeId] && window.GameTracker) {
+                    const realStock = await window.GameTracker.getPrizeStock(prizeId);
+                    if (realStock > 0) {
+                        availablePrizes.push(prizeId);
+                    }
+                }
+            }
 
             if (availablePrizes.length === 0) {
                 return null; // Tous épuisés
@@ -310,8 +317,7 @@
 
         } catch (error) {
             console.error('Erreur sélection gain:', error);
-            // Fallback : retourne le premier de la liste
-            return config.prizes[0];
+            return null; // En cas d'erreur, retourne null
         }
     }
 

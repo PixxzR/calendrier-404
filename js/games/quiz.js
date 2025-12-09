@@ -203,11 +203,17 @@
     /**
      * Affiche les résultats finaux
      */
-    function showResults() {
+    async function showResults() {
         const container = document.getElementById('quiz-container');
         const totalQuestions = quizData.questions.length;
         const percentage = Math.round((score / totalQuestions) * 100);
         const passed = score >= quizData.passScore;
+
+        // Vérifie la disponibilité du gain avant d'afficher
+        let prizeAvailable = false;
+        if (passed && quizData.prize && window.GameTracker) {
+            prizeAvailable = await window.GameTracker.isPrizeAvailable(quizData.prize);
+        }
 
         // Enregistre le résultat
         if (window.Auth && window.GameTracker && window.DateCheck) {
@@ -216,7 +222,11 @@
             
             if (currentUser && dayNumber) {
                 const result = passed ? 'win' : 'lose';
-                const prize = passed ? quizData.prize : null;
+                // Attribue le gain seulement s'il est disponible
+                const prize = (passed && quizData.prize && prizeAvailable) ? quizData.prize : null;
+                if (passed && quizData.prize && !prizeAvailable) {
+                    console.warn(`⚠️ Gain "${quizData.prize}" épuisé`);
+                }
                 window.GameTracker.recordGame(currentUser, dayNumber, 'quiz', result, score, prize);
             }
         }
@@ -240,6 +250,7 @@
                 </div>
 
                 ${passed ? `
+                    ${prizeAvailable ? `
                     <div style="
                         padding: 1.5rem;
                         background: rgba(56, 142, 60, 0.2);
@@ -250,6 +261,18 @@
                             Score suffisant pour débloquer le gain ! 🏆
                         </p>
                     </div>
+                    ` : quizData.prize ? `
+                    <div style="
+                        padding: 1.5rem;
+                        background: rgba(211, 47, 47, 0.2);
+                        border-radius: 8px;
+                        margin-bottom: 2rem;
+                    ">
+                        <p style="font-size: 1.125rem; color: var(--noel-red);">
+                            ⚠️ Le gain est malheureusement épuisé ! 😢
+                        </p>
+                    </div>
+                    ` : ''}
                 ` : `
                     <div style="
                         padding: 1.5rem;
@@ -321,7 +344,7 @@
                     <button class="game-button" id="retry-quiz">
                         🔄 Recommencer le quiz
                     </button>
-                    ${passed && quizData.prize ? `
+                    ${passed && quizData.prize && prizeAvailable ? `
                         <button class="game-button" id="claim-prize" style="
                             background: var(--noel-green);
                             margin-left: 1rem;
@@ -341,19 +364,22 @@
             renderQuestion();
         });
 
-        if (passed && quizData.prize) {
-            document.getElementById('claim-prize').addEventListener('click', () => {
-                if (window.showPrizeModal) {
-                    window.showPrizeModal(quizData.prize);
-                }
-            });
+        if (passed && quizData.prize && prizeAvailable) {
+            const claimBtn = document.getElementById('claim-prize');
+            if (claimBtn) {
+                claimBtn.addEventListener('click', () => {
+                    if (window.showPrizeModal) {
+                        window.showPrizeModal(quizData.prize);
+                    }
+                });
 
-            // Affiche automatiquement après 1 seconde
-            setTimeout(() => {
-                if (window.showPrizeModal) {
-                    window.showPrizeModal(quizData.prize);
-                }
-            }, 1000);
+                // Affiche automatiquement après 1 seconde
+                setTimeout(() => {
+                    if (window.showPrizeModal) {
+                        window.showPrizeModal(quizData.prize);
+                    }
+                }, 1000);
+            }
         }
     }
 

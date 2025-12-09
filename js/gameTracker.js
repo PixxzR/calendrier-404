@@ -381,6 +381,61 @@
     }
 
     /**
+     * Calcule le stock réel disponible d'un gain
+     * @param {Object} gains - Données des gains depuis gains.json
+     * @param {string} prizeId - ID du gain
+     * @returns {number} Stock réel disponible
+     */
+    async function getPrizeStock(prizeId) {
+        try {
+            // Charge les gains si pas déjà chargés
+            let gains;
+            if (window.ContentLoader && window.ContentLoader.loadJSON) {
+                gains = await window.ContentLoader.loadJSON('../assets/data/gains.json', 'gains');
+            } else {
+                const response = await fetch('../assets/data/gains.json');
+                gains = await response.json();
+            }
+            
+            if (!gains[prizeId]) return 0;
+            
+            const initialStock = gains[prizeId].stock || 0;
+            
+            // Compte combien de fois ce gain a déjà été distribué
+            let distributedCount = 0;
+            const allHistory = getAllHistory();
+            
+            // Parcourt tous les joueurs et leurs parties
+            Object.values(allHistory).forEach(playerHistory => {
+                Object.values(playerHistory).forEach(game => {
+                    // Si ce jeu a gagné ce gain spécifique
+                    if (game.prize === prizeId && game.result === 'win') {
+                        distributedCount++;
+                    }
+                });
+            });
+            
+            // Stock réel = stock initial - nombre déjà distribué
+            const realStock = initialStock - distributedCount;
+            
+            return Math.max(0, realStock); // Ne peut pas être négatif
+        } catch (error) {
+            console.error('Erreur calcul stock:', error);
+            return 0; // En cas d'erreur, considère comme épuisé
+        }
+    }
+
+    /**
+     * Vérifie si un gain est disponible (stock > 0)
+     * @param {string} prizeId - ID du gain
+     * @returns {Promise<boolean>} true si disponible
+     */
+    async function isPrizeAvailable(prizeId) {
+        const stock = await getPrizeStock(prizeId);
+        return stock > 0;
+    }
+
+    /**
      * Exporte l'historique en JSON
      * @returns {string} JSON de l'historique
      */
@@ -471,6 +526,10 @@
         createBackup,
         restoreFromBackup,
         
+        // Stocks
+        getPrizeStock,
+        isPrizeAvailable,
+        
         // Utilitaires
         isLocalStorageAvailable
     };
@@ -479,6 +538,9 @@
     console.log('%c✨ Module GameTracker chargé', 'color: #00FFFF; font-weight: bold;');
 
 })(window);
+
+
+
 
 
 

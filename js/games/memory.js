@@ -15,6 +15,8 @@
     let moveCount = 0;
     let canFlip = true;
     let prizeId = null;
+    let maxMoves = null;
+    let maxAttempts = null;
 
     // Emojis pour les cartes (paires Noël × Geek)
     const cardEmojis = ['🎅', '🎄', '🎁', '💻', '🐧', '🔧'];
@@ -44,6 +46,8 @@
 
         totalPairs = config.pairs || 6;
         prizeId = config.prize;
+        maxMoves = config.maxMoves || null;
+        maxAttempts = config.maxAttempts || null;
         matchedPairs = 0;
         moveCount = 0;
         flippedCards = [];
@@ -60,7 +64,7 @@
                     </div>
                     <div class="game-stat">
                         <div class="game-stat__label">Coups</div>
-                        <div class="game-stat__value" id="move-count">0</div>
+                        <div class="game-stat__value" id="move-count">0${maxMoves ? ' / ' + maxMoves : ''}</div>
                     </div>
                 </div>
 
@@ -168,7 +172,7 @@
 
                 // Vérifie si toutes les paires sont trouvées
                 if (matchedPairs === totalPairs) {
-                    endGame();
+                    endGame(true);
                 }
             }, 500);
         } else {
@@ -181,6 +185,11 @@
                 card2.classList.remove('memory-card--flipped', 'shake');
                 flippedCards = [];
                 canFlip = true;
+
+                // Vérifie si la limite de coups est dépassée
+                if (maxMoves && moveCount >= maxMoves) {
+                    endGame(false);
+                }
             }, 1000);
         }
     }
@@ -190,45 +199,98 @@
      */
     function updateDisplay() {
         document.getElementById('pairs-count').textContent = `${matchedPairs} / ${totalPairs}`;
-        document.getElementById('move-count').textContent = moveCount;
+        document.getElementById('move-count').textContent = maxMoves ? `${moveCount} / ${maxMoves}` : moveCount;
+
+        // Change la couleur si proche de la limite
+        if (maxMoves && moveCount >= maxMoves * 0.8) {
+            document.getElementById('move-count').style.color = 'var(--noel-red)';
+        }
     }
 
     /**
      * Termine le jeu
+     * @param {boolean} won - Victoire ou défaite
      */
-    function endGame() {
-        // Enregistre le résultat (toujours une victoire pour Memory)
+    async function endGame(won) {
+        // Vérifie la disponibilité du gain avant d'attribuer
+        let prizeAvailable = false;
+        if (won && prizeId && window.GameTracker) {
+            prizeAvailable = await window.GameTracker.isPrizeAvailable(prizeId);
+        }
+
+        // Enregistre le résultat
         if (window.Auth && window.GameTracker && window.DateCheck) {
             const currentUser = window.Auth.getCurrentUser();
             const dayNumber = window.DateCheck.getDayNumber();
-            
+
             if (currentUser && dayNumber) {
-                window.GameTracker.recordGame(currentUser, dayNumber, 'memory', 'win', moveCount, prizeId);
+                const result = won ? 'win' : 'lose';
+                // Attribue le gain seulement s'il est disponible
+                const prize = (won && prizeId && prizeAvailable) ? prizeId : null;
+                if (won && prizeId && !prizeAvailable) {
+                    console.warn(`⚠️ Gain "${prizeId}" épuisé`);
+                }
+                window.GameTracker.recordGame(currentUser, dayNumber, 'memory', result, moveCount, prize);
             }
         }
 
+        // Cache le bouton reset si maxAttempts est 1
+        if (maxAttempts === 1) {
+            document.getElementById('reset-memory').style.display = 'none';
+        }
+
         setTimeout(() => {
-            // Crée des confettis
-            if (window.createConfetti) {
-                window.createConfetti();
+            if (won) {
+                // Crée des confettis
+                if (window.createConfetti) {
+                    window.createConfetti();
+                }
+
+                // Affiche le gain seulement s'il est disponible
+                if (prizeId && prizeAvailable && window.showPrizeModal) {
+                    setTimeout(() => {
+                        window.showPrizeModal(prizeId);
+                    }, 1000);
+                } else if (won && prizeId && !prizeAvailable) {
+                    // Affiche un message si le gain est épuisé
+                    const grid = document.getElementById('memory-grid');
+                    const message = document.createElement('div');
+                    message.style.cssText = `
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        background: rgba(211, 47, 47, 0.95);
+                        color: white;
+                        padding: 2rem;
+                        border-radius: 8px;
+                        border: 3px solid var(--geek-cyan);
+                        text-align: center;
+                        font-size: 1.5rem;
+                        font-weight: bold;
+                        animation: modal-appear 0.5s ease-out;
+                        z-index: 100;
+                    `;
+                    message.innerHTML = `
+                        😢 Gain épuisé ! 😢<br>
+                        <span style="font-size: 1rem;">
+                            Tu as gagné, mais le gain est malheureusement épuisé...
+                        </span>
+                    `;
+                    grid.parentElement.style.position = 'relative';
+                    grid.parentElement.appendChild(message);
+                }
             }
 
-            // Affiche le gain
-            if (prizeId && window.showPrizeModal) {
-                setTimeout(() => {
-                    window.showPrizeModal(prizeId);
-                }, 1000);
-            }
-
-            // Message de victoire
+            // Message de victoire ou défaite
             const grid = document.getElementById('memory-grid');
-            const victoryMessage = document.createElement('div');
-            victoryMessage.style.cssText = `
+            const message = document.createElement('div');
+            message.style.cssText = `
                 position: absolute;
                 top: 50%;
                 left: 50%;
                 transform: translate(-50%, -50%);
-                background: rgba(56, 142, 60, 0.95);
+                background: ${won ? 'rgba(56, 142, 60, 0.95)' : 'rgba(211, 47, 47, 0.95)'};
                 color: white;
                 padding: 2rem;
                 border-radius: 8px;
@@ -239,15 +301,21 @@
                 animation: modal-appear 0.5s ease-out;
                 z-index: 100;
             `;
-            victoryMessage.innerHTML = `
+            message.innerHTML = won ? `
                 🎉 BRAVO ! 🎉<br>
                 <span style="font-size: 1rem;">
                     Tu as trouvé toutes les paires en ${moveCount} coups !
                 </span>
+            ` : `
+                😢 PERDU ! 😢<br>
+                <span style="font-size: 1rem;">
+                    Tu as dépassé la limite de ${maxMoves} coups !<br>
+                    Paires trouvées : ${matchedPairs} / ${totalPairs}
+                </span>
             `;
 
             grid.parentElement.style.position = 'relative';
-            grid.parentElement.appendChild(victoryMessage);
+            grid.parentElement.appendChild(message);
         }, 500);
     }
 

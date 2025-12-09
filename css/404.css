@@ -14,6 +14,70 @@
   min-height: 100vh;
 }
 
+/* === Header Utilisateur (harmonisation avec page 404) === */
+.page-404 #user-header {
+  background: linear-gradient(135deg, rgba(26, 26, 26, 0.95), rgba(51, 51, 51, 0.95));
+  backdrop-filter: blur(15px);
+  border-bottom: 2px solid;
+  border-image: linear-gradient(90deg, var(--noel-red), var(--geek-cyan), var(--noel-green)) 1;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(211, 47, 47, 0.2),
+    0 0 60px rgba(0, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+
+.page-404 #user-header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--geek-cyan), transparent);
+  box-shadow: 0 0 10px var(--geek-cyan);
+  animation: header-glow 3s ease-in-out infinite;
+}
+
+@keyframes header-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.page-404 #user-header a,
+.page-404 #user-header button {
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-404 #user-header a::before,
+.page-404 #user-header button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-slow);
+}
+
+.page-404 #user-header a:hover::before,
+.page-404 #user-header button:hover::before {
+  left: 100%;
+}
+
+.page-404 #user-header a:hover,
+.page-404 #user-header button:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 4px 15px rgba(0, 255, 255, 0.4),
+    0 0 20px rgba(0, 255, 255, 0.2);
+}
+
 /* Effet CRT (Écran cathodique) */
 .crt-effect {
   position: fixed;
@@ -56,6 +120,7 @@
   text-align: center;
   padding: var(--spacing-xl) 0;
   margin-bottom: var(--spacing-xl);
+  margin-top: var(--spacing-lg);
   position: relative;
 }
 

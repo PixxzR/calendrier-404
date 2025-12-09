@@ -19,6 +19,8 @@
     let isGameActive = false;
     let prizeId = null;
     let speed = 150; // ms entre chaque mouvement
+    let maxAttempts = null;
+    let currentAttempt = 0;
 
     const GRID_SIZE = 20;
     const TILE_SIZE = 20;
@@ -48,6 +50,8 @@
 
         targetScore = config.target || 10;
         prizeId = config.prize;
+        maxAttempts = config.maxAttempts || null;
+        currentAttempt = 0;
         score = 0;
 
         const container = document.getElementById('game-container');
@@ -76,6 +80,12 @@
                         <div class="game-stat__label">Longueur</div>
                         <div class="game-stat__value" id="snake-length">3</div>
                     </div>
+                    ${maxAttempts ? `
+                    <div class="game-stat">
+                        <div class="game-stat__label">Essais</div>
+                        <div class="game-stat__value" id="snake-attempts">0 / ${maxAttempts}</div>
+                    </div>
+                    ` : ''}
                 </div>
 
                 <!-- Canvas de jeu -->
@@ -395,25 +405,58 @@
     function updateDisplay() {
         document.getElementById('snake-score').textContent = `${score} / ${targetScore}`;
         document.getElementById('snake-length').textContent = snake.length;
+
+        if (maxAttempts) {
+            const attemptsEl = document.getElementById('snake-attempts');
+            if (attemptsEl) {
+                attemptsEl.textContent = `${currentAttempt} / ${maxAttempts}`;
+
+                // Change la couleur si dernier essai
+                if (currentAttempt >= maxAttempts - 1) {
+                    attemptsEl.style.color = 'var(--noel-red)';
+                }
+            }
+        }
     }
 
     /**
      * Game Over
      * @param {boolean} won
      */
-    function gameOver(won) {
+    async function gameOver(won) {
         isGameActive = false;
         clearInterval(gameLoop);
 
-        // Enregistre le résultat
-        if (window.Auth && window.GameTracker && window.DateCheck) {
-            const currentUser = window.Auth.getCurrentUser();
-            const dayNumber = window.DateCheck.getDayNumber();
-            
-            if (currentUser && dayNumber) {
-                const result = won ? 'win' : 'lose';
-                const prize = won ? prizeId : null;
-                window.GameTracker.recordGame(currentUser, dayNumber, 'snake', result, score, prize);
+        // Incrémente le compteur d'essais si défaite
+        if (!won && maxAttempts) {
+            currentAttempt++;
+            updateDisplay();
+        }
+
+        // Vérifie s'il reste des essais
+        const hasAttemptsLeft = maxAttempts && currentAttempt < maxAttempts && !won;
+
+        // Vérifie la disponibilité du gain avant d'attribuer
+        let prizeAvailable = false;
+        if (won && prizeId && window.GameTracker) {
+            prizeAvailable = await window.GameTracker.isPrizeAvailable(prizeId);
+        }
+
+        // Enregistre le résultat seulement si victoire ou plus d'essais
+        if (!hasAttemptsLeft || won) {
+            if (window.Auth && window.GameTracker && window.DateCheck) {
+                const currentUser = window.Auth.getCurrentUser();
+                const dayNumber = window.DateCheck.getDayNumber();
+
+                if (currentUser && dayNumber) {
+                    const result = won ? 'win' : 'lose';
+                    // Attribue le gain seulement s'il est disponible
+                    const prize = (won && prizeId && prizeAvailable) ? prizeId : null;
+                    if (won && prizeId && !prizeAvailable) {
+                        console.warn(`⚠️ Gain "${prizeId}" épuisé`);
+                    }
+                    window.GameTracker.recordGame(currentUser, dayNumber, 'snake', result, score, prize);
+                }
             }
         }
 
@@ -422,34 +465,55 @@
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         // Message
-        ctx.fillStyle = won ? '#388E3C' : '#D32F2F';
+        ctx.fillStyle = won ? '#388E3C' : (hasAttemptsLeft ? '#FF9800' : '#D32F2F');
         ctx.font = 'bold 32px "Courier New"';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(
-            won ? '🎉 VICTOIRE ! 🎉' : '💥 Game Over !',
-            canvas.width / 2,
-            canvas.height / 2 - 20
-        );
+
+        if (won) {
+            ctx.fillText('🎉 VICTOIRE ! 🎉', canvas.width / 2, canvas.height / 2 - 20);
+        } else if (hasAttemptsLeft) {
+            ctx.fillText('💥 Essai échoué !', canvas.width / 2, canvas.height / 2 - 20);
+        } else {
+            ctx.fillText('💥 Game Over !', canvas.width / 2, canvas.height / 2 - 20);
+        }
 
         ctx.font = '18px "Courier New"';
         ctx.fillStyle = '#F5F5F5';
-        ctx.fillText(
-            won ? `Score : ${score} cadeaux !` : `Score : ${score} / ${targetScore}`,
-            canvas.width / 2,
-            canvas.height / 2 + 20
-        );
 
-        // Affiche le bouton reset
-        document.getElementById('reset-snake').style.display = 'inline-block';
+        if (won) {
+            ctx.fillText(`Score : ${score} cadeaux !`, canvas.width / 2, canvas.height / 2 + 20);
+        } else if (hasAttemptsLeft) {
+            ctx.fillText(
+                `Essais restants : ${maxAttempts - currentAttempt}`,
+                canvas.width / 2,
+                canvas.height / 2 + 20
+            );
+        } else {
+            ctx.fillText(`Score : ${score} / ${targetScore}`, canvas.width / 2, canvas.height / 2 + 20);
+        }
 
-        // Si victoire, affiche le gain
-        if (won && prizeId) {
+        // Affiche le bouton reset seulement s'il reste des essais ou pas de limite
+        if (hasAttemptsLeft || (!maxAttempts && !won)) {
+            document.getElementById('reset-snake').style.display = 'inline-block';
+        }
+
+        // Si victoire, affiche le gain seulement s'il est disponible
+        if (won && prizeId && prizeAvailable) {
             setTimeout(() => {
                 if (window.showPrizeModal) {
                     window.showPrizeModal(prizeId);
                 }
             }, 1500);
+        } else if (won && prizeId && !prizeAvailable) {
+            // Affiche un message si le gain est épuisé
+            ctx.fillStyle = '#FF9800';
+            ctx.font = 'bold 20px "Courier New"';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('⚠️ Gain épuisé !', canvas.width / 2, canvas.height / 2 + 50);
+            ctx.font = '14px "Courier New"';
+            ctx.fillText('Le gain est malheureusement épuisé...', canvas.width / 2, canvas.height / 2 + 75);
         }
     }
 

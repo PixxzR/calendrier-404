@@ -1,127 +1,244 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>404 : Père Noël Not Found 🎅❌</title>
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/404.css">
-</head>
-<body class="page-404">
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/404.css" />
+
+    <style>
+      /* Améliorations esthétiques */
+      .error-subtitle {
+        font-size: 1.6rem;
+        margin-top: -10px;
+        text-shadow: 0 0 10px rgba(255, 80, 80, 0.6);
+      }
+
+      .ascii-art pre {
+        font-size: 1rem;
+        line-height: 1.2;
+        color: #ffefef;
+        text-shadow: 0 0 6px rgba(255, 40, 40, 0.5);
+      }
+
+      .video-title {
+        margin-bottom: 10px;
+        font-size: 1.4rem;
+        color: #fff;
+        text-shadow: 0 0 6px rgba(200, 200, 255, 0.7);
+      }
+
+      .video-thumbnail {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 0 15px rgba(255, 0, 80, 0.4);
+        transition: transform 0.25s;
+      }
+
+      .video-thumbnail:hover {
+        transform: scale(1.05);
+      }
+
+      .button--large {
+        margin-top: 20px;
+      }
+
+      .hint {
+        opacity: 0.75;
+        margin-top: 10px;
+      }
+
+      /* ---- BULLE SECRÈTE ---- */
+      .secret-bubble {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: rgba(255, 255, 255, 0.85);
+        color: #111;
+        padding: 12px 18px;
+        border-radius: 18px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        box-shadow: 0 0 10px rgba(255, 0, 80, 0.4);
+        animation: floatBubble 3s ease-in-out infinite;
+        cursor: pointer;
+        z-index: 2000;
+      }
+
+      .secret-bubble::after {
+        content: " 💬";
+      }
+
+      @keyframes floatBubble {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      .secret-bubble:hover {
+        background: #fff;
+        box-shadow: 0 0 16px rgba(255, 60, 100, 0.8);
+      }
+    </style>
+  </head>
+
+  <body class="page-404">
     <div class="crt-effect"></div>
-    
+
     <div class="container">
-        <header class="error-header">
-            <h1 class="error-title glitch" data-text="404">404</h1>
-            <h2 class="error-subtitle" id="error-message">
-                🎅❌ Père Noël Not Found
-            </h2>
-        </header>
+      <header class="error-header">
+        <h1 class="error-title glitch" data-text="404">404</h1>
+        <h2 class="error-subtitle" id="error-message">
+          🎅❌ Père Noël Not Found
+        </h2>
+      </header>
 
-        <main class="error-main">
-            <!-- ASCII Art -->
-            <div class="ascii-art">
-                <pre>
-    🎄
-   ╱◯╲
-  ╱◯◯◯╲
- ╱◯◯◯◯◯╲
-╱◯◯◯◯◯◯◯╲
-    |||
-    |||
-   ERROR!
-                </pre>
-            </div>
-
-            <!-- Message d'erreur dynamique -->
-            <div class="error-content">
-                <p class="error-description" id="error-description">
-                    Cette page s'est perdue dans la neige...
-                </p>
-            </div>
-
-            <!-- Blague aléatoire -->
-            <div class="joke-section">
-                <h3 class="joke-title">💡 En attendant, une petite blague geek :</h3>
-                <div class="joke-content" id="joke-content">
-                    <p class="joke-text" id="joke-text">Chargement...</p>
-                </div>
-            </div>
-
-            <!-- GIF rigolo -->
-            <div class="gif-section">
-                <div class="gif-container">
-                    <img src="https://media.giphy.com/media/3o7TKSjRrfIPjeiVyE/giphy.gif" 
-                         alt="404 animé" 
-                         class="error-gif"
-                         onerror="this.style.display='none'">
-                </div>
-            </div>
-
-            <!-- Vidéo YouTube -->
-            <div class="video-section">
-                <h3 class="video-title">🎬 Détends-toi avec cette vidéo :</h3>
-                <div class="video-container" id="video-container">
-                    <!-- Thumbnail YouTube cliquable (fonctionne même avec bloqueurs) -->
-                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" 
-                       target="_blank" 
-                       rel="noopener noreferrer"
-                       class="video-link">
-                        <div class="video-thumbnail">
-                            <img 
-                                src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg" 
-                                alt="Vidéo YouTube - Rick Roll"
-                                class="video-thumbnail-img"
-                                loading="lazy"
-                                onerror="this.src='https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg'">
-                            <div class="video-play-button">
-                                <svg viewBox="0 0 68 48" class="play-icon">
-                                    <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.63-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#f00"></path>
-                                    <path d="M 45,24 27,14 27,34" fill="#fff"></path>
-                                </svg>
-                            </div>
-                            <div class="video-overlay">
-                                <p class="video-overlay-text">Cliquez pour regarder sur YouTube</p>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Bouton retour -->
-            <div class="actions">
-                <a href="index.html" class="button button--large">
-                    🏠 Retour au Calendrier
-                </a>
-            </div>
-
-            <!-- Indice Konami Code -->
-            <div class="hint">
-                <p>💡 Psst... essaie le code Konami ! (↑↑↓↓←→←→BA)</p>
-            </div>
-        </main>
-    </div>
-
-    <!-- Modal Easter Egg -->
-    <div class="modal" id="konami-modal">
-        <div class="modal__content modal__content--konami">
-            <button class="modal__close" id="close-modal" aria-label="Fermer">&times;</button>
-            <h2 class="modal__title">🎉 KONAMI CODE ACTIVÉ ! 🎉</h2>
-            <div class="secret-message">
-                <p class="binary-text">01001101 01100101 01110010 01110010 01111001</p>
-                <p class="decoded-text">(Merry en binaire !)</p>
-                <div class="secret-content">
-                    <h3>🎅 Message Secret du Père Noël Geek :</h3>
-                    <p>"Dans le monde du code, comme dans celui des cadeaux, 
-                    c'est l'intention qui compte... mais aussi la qualité du merge ! 🎁"</p>
-                    <p class="signature">- Père Noël, Senior DevOps Engineer au Pôle Nord</p>
-                    <div class="snow-animation"></div>
-                </div>
-            </div>
+      <main class="error-main">
+        <!-- ASCII Art amélioré -->
+        <div class="ascii-art">
+          <pre>
+      🎄
+     ╱★╲
+    ╱★★★╲
+   ╱★★★★★╲
+  ╱★★★★★★★╲
+     ║║║
+     ║║║
+   ERROR 404
+   Santa Not Found
+          </pre>
         </div>
+
+        <!-- Message d'erreur dynamique -->
+        <div class="error-content">
+          <p class="error-description" id="error-description">
+            Cette page s'est perdue dans une tempête de neige numérique...
+          </p>
+        </div>
+
+        <!-- Blague aléatoire -->
+        <div class="joke-section">
+          <h3 class="joke-title">💡 En attendant, une petite blague geek :</h3>
+          <div class="joke-content" id="joke-content">
+            <p class="joke-text" id="joke-text">Chargement...</p>
+          </div>
+        </div>
+
+        <!-- GIF rigolo -->
+        <div class="gif-section">
+          <div class="gif-container">
+            <img
+              src="https://media.giphy.com/media/xT0xezQGU5xCDJuCPe/giphy.gif"
+              alt="GIF Noël glitch"
+              class="error-gif"
+              onerror="this.style.display='none'"
+            />
+          </div>
+        </div>
+
+        <!-- Nouvelle Vidéo de Noël -->
+        <div class="video-section">
+          <h3 class="video-title">🎶 Une musique de Noël pour patienter :</h3>
+
+          <div class="video-container" id="video-container">
+            <a
+              href="https://www.youtube.com/watch?v=E8gmARGvPlI"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="video-link"
+            >
+              <div class="video-thumbnail">
+                <img
+                  src="https://img.youtube.com/vi/E8gmARGvPlI/maxresdefault.jpg"
+                  alt="Last Christmas"
+                  class="video-thumbnail-img"
+                  loading="lazy"
+                  onerror="this.src='https://img.youtube.com/vi/E8gmARGvPlI/hqdefault.jpg'"
+                />
+                <div class="video-play-button">
+                  <svg viewBox="0 0 68 48" class="play-icon">
+                    <path
+                      d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55
+                      C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,
+                      2.49,5.41,5.42,6.19C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.63-3.26,
+                      5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z"
+                      fill="#d00"
+                    ></path>
+                    <path d="M45,24 27,14 27,34" fill="#fff"></path>
+                  </svg>
+                </div>
+                <div class="video-overlay">
+                  <p class="video-overlay-text">Clique pour écouter 🎅✨</p>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bouton retour -->
+        <div class="actions">
+          <a href="index.html" class="button button--large">
+            🏠 Retour au Calendrier
+          </a>
+        </div>
+
+        <!-- Indice Konami Code -->
+        <div class="hint">
+          <p>💡 Psst... essaie le code Konami ! (↑↑↓↓←→←→BA)</p>
+        </div>
+      </main>
     </div>
 
-    <script src="js/404.js"></script>
-</body>
-</html>
+    <!-- ---- BULLE SECRÈTE ---- -->
+    <div class="secret-bubble" id="secret-bubble">
+      Hmm… quelque chose semble caché ici 👀
+    </div>
 
+    <!-- MODAL SECRET -->
+    <div class="modal" id="konami-modal">
+      <div class="modal__content modal__content--konami">
+        <button class="modal__close" id="close-modal" aria-label="Fermer">
+          &times;
+        </button>
+        <h2 class="modal__title">🎉 KONAMI CODE ACTIVÉ ! 🎉</h2>
+
+        <div class="secret-message">
+          <p class="binary-text">
+            01001101 01100101 01110010 01110010 01111001
+          </p>
+          <p class="decoded-text">(Merry en binaire 🎅💾)</p>
+
+          <div class="secret-content">
+            <h3>🎅 Message Secret du Père Noël Geek :</h3>
+            <p>
+              "Même perdu dans le blizzard, un bon geek finit toujours par
+              trouver le bon chemin… ou au moins un bon café ☕."
+            </p>
+            <p class="signature">
+              — Père Noël, Senior DevOps Engineer du Pôle Nord
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts d'authentification et header utilisateur -->
+    <script src="js/auth.js"></script>
+    <script src="js/userHeader.js"></script>
+    <script src="js/404.js"></script>
+
+    <script>
+      // Sur clic de la bulle → mini hint secret !
+      document.getElementById("secret-bubble").addEventListener("click", () => {
+        alert(
+          "🤫 Un secret se cache ici… mais seules les bonnes touches le révèlent !"
+        );
+      });
+    </script>
+  </body>
+</html>

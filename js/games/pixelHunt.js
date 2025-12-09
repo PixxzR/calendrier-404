@@ -16,6 +16,8 @@
     let isGameActive = false;
     let prizeId = null;
     let imageData = null;
+    let maxAttempts = null;
+    let savedImageData = null;
 
     /**
      * Initialise le jeu Pixel Hunt
@@ -42,6 +44,7 @@
 
         timeRemaining = config.time || 60;
         prizeId = config.prize;
+        maxAttempts = config.maxAttempts || null;
         attempts = 0;
 
         const container = document.getElementById('game-container');
@@ -68,7 +71,7 @@
                     </div>
                     <div class="game-stat">
                         <div class="game-stat__label">Tentatives</div>
-                        <div class="game-stat__value" id="hunt-attempts">0</div>
+                        <div class="game-stat__value" id="hunt-attempts">0${maxAttempts ? ' / ' + maxAttempts : ''}</div>
                     </div>
                     <div class="game-stat">
                         <div class="game-stat__label">Indice</div>
@@ -145,6 +148,9 @@
         ctx.fillStyle = '#FF0000'; // Rouge pur
         ctx.fillRect(redCol * pixelSize, redRow * pixelSize, pixelSize, pixelSize);
 
+        // Sauvegarde l'image pour ne pas la régénérer
+        savedImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
         console.log(`🎯 Pixel rouge caché à (${pixelX}, ${pixelY})`);
     }
 
@@ -197,6 +203,9 @@
         // Vérifie si c'est le bon pixel (tolérance de 10px)
         if (distance <= 10) {
             endHunt(true);
+        } else if (maxAttempts && attempts >= maxAttempts) {
+            // Vérifie si la limite de tentatives est atteinte
+            endHunt(false);
         }
     }
 
@@ -207,7 +216,7 @@
      * @param {number} distance
      */
     function drawClickIndicator(x, y, distance) {
-        const color = distance < 50 ? '#00FF00' : 
+        const color = distance < 50 ? '#00FF00' :
                      distance < 150 ? '#FFFF00' : '#FF0000';
 
         ctx.strokeStyle = color;
@@ -216,10 +225,11 @@
         ctx.arc(x, y, 15, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Efface après 500ms
+        // Efface après 500ms en restaurant l'image sauvegardée
         setTimeout(() => {
-            generatePixelatedImage();
-            // Redessine tous les cercles précédents si besoin
+            if (savedImageData) {
+                ctx.putImageData(savedImageData, 0, 0);
+            }
         }, 500);
     }
 
@@ -253,7 +263,7 @@
      */
     function updateDisplay() {
         document.getElementById('hunt-timer').textContent = `${timeRemaining}s`;
-        document.getElementById('hunt-attempts').textContent = attempts;
+        document.getElementById('hunt-attempts').textContent = maxAttempts ? `${attempts} / ${maxAttempts}` : attempts;
 
         // Change couleur du timer si < 10s
         const timerEl = document.getElementById('hunt-timer');
@@ -261,15 +271,26 @@
             timerEl.style.color = 'var(--noel-red)';
             timerEl.style.animation = 'blink 0.5s step-end infinite';
         }
+
+        // Change couleur des tentatives si proche de la limite
+        if (maxAttempts && attempts >= maxAttempts * 0.8) {
+            document.getElementById('hunt-attempts').style.color = 'var(--noel-red)';
+        }
     }
 
     /**
      * Termine la chasse
      * @param {boolean} won
      */
-    function endHunt(won) {
+    async function endHunt(won) {
         isGameActive = false;
         clearInterval(timerInterval);
+
+        // Vérifie la disponibilité du gain avant d'attribuer
+        let prizeAvailable = false;
+        if (won && prizeId && window.GameTracker) {
+            prizeAvailable = await window.GameTracker.isPrizeAvailable(prizeId);
+        }
 
         // Enregistre le résultat
         if (window.Auth && window.GameTracker && window.DateCheck) {
@@ -278,7 +299,11 @@
             
             if (currentUser && dayNumber) {
                 const result = won ? 'win' : 'lose';
-                const prize = won ? prizeId : null;
+                // Attribue le gain seulement s'il est disponible
+                const prize = (won && prizeId && prizeAvailable) ? prizeId : null;
+                if (won && prizeId && !prizeAvailable) {
+                    console.warn(`⚠️ Gain "${prizeId}" épuisé`);
+                }
                 window.GameTracker.recordGame(currentUser, dayNumber, 'pixelHunt', result, attempts, prize);
             }
         }
@@ -319,13 +344,21 @@
         // Affiche le bouton reset
         document.getElementById('reset-hunt').style.display = 'inline-block';
 
-        // Si victoire, affiche le gain
-        if (won && prizeId) {
+        // Si victoire, affiche le gain seulement s'il est disponible
+        if (won && prizeId && prizeAvailable) {
             setTimeout(() => {
                 if (window.showPrizeModal) {
                     window.showPrizeModal(prizeId);
                 }
             }, 1500);
+        } else if (won && prizeId && !prizeAvailable) {
+            // Affiche un message si le gain est épuisé
+            ctx.fillStyle = '#FF9800';
+            ctx.font = 'bold 20px "Courier New"';
+            ctx.textAlign = 'center';
+            ctx.fillText('⚠️ Gain épuisé !', canvas.width / 2, 130);
+            ctx.font = '14px "Courier New"';
+            ctx.fillText('Le gain est malheureusement épuisé...', canvas.width / 2, 155);
         }
     }
 

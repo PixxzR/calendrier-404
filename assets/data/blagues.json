@@ -1,18 +1,18 @@
 {
   "dev-noel-1": {
-    "texte": "Pourquoi les devs détestent Noël ?\n\nParce qu'ils passent leur temps à débugger des sapins. 🎄🐛\n\nError: Christmas tree not responding\nTry: git reset --hard HEAD~1",
+    "texte": "Pourquoi le Père Noël n'utilise jamais les pages 404 ?\n\nParce qu'il préfère les pages Ho Ho Ho. 🎅😂",
     "image": ""
   },
   "geek-noel-2": {
-    "texte": "Comment le Père Noël optimise-t-il sa tournée ?\n\nAvec un algorithme de tri par cheminée ! 🎅📦\n\nComplexité : O(n log n)\nOù n = nombre de maisons à visiter\n\nPS : Il utilise aussi un cache Redis pour les cookies 🍪",
+    "texte": "Quelle est la page préférée du renne Rudolf ?\n\nLa 404, parce qu'elle brille… par son absence. 🎄✨",
     "image": ""
   },
   "bureau-404-1": {
-    "texte": "Quelle est la différence entre un sapin de Noël et un bug en production ?\n\nLe sapin, on l'enlève après les fêtes. 🎄🔥\n\nLe bug, lui, devient une feature documentée.\n\n// TODO: Fix this after holidays\n// Status: Won't fix - It's a feature now",
+    "texte": "Que dit un serveur web à Noël quand il ne trouve pas un fichier ?\n\n\"Error 404 : cadeau non livré.\" 🧦🎁",
     "image": ""
   },
   "opensource-1": {
-    "texte": "Pourquoi le Père Noël utilise-t-il Git ?\n\nPour faire des commits de cadeaux ! 🎁\n\ngit commit -m \"Ho Ho Ho: Added presents for good devs\"\ngit push origin north-pole\n\nMais attention aux conflicts de merge avec le Père Fouettard !",
+    "texte": "Comment appelle-t-on une page introuvable la nuit de Noël ?\n\nUne fa-la-la-la-la 404. 🎁🎵",
     "image": ""
   },
   "innovation-1": {
@@ -32,6 +32,9 @@
     "image": ""
   }
 }
+
+
+
 
 
 

@@ -3,63 +3,119 @@
     "titre": "Quiz Open Source de Noël 🎁🐧",
     "questions": [
       {
-        "question": "Quel est le langage de programmation créé par Guido van Rossum en 1991 ?",
-        "options": ["Python", "Ruby", "Perl", "Java"],
+        "question": "Quel animal sert souvent de mascotte pour représenter l'univers open source, notamment Linux ?",
+        "options": ["Un pingouin", "Un lama", "Un dragon", "Un renne"],
         "correct": 0
       },
       {
-        "question": "Quel système d'exploitation open source utilise le pingouin Tux comme mascotte ?",
-        "options": ["FreeBSD", "Ubuntu", "Linux", "Android"],
-        "correct": 2
+        "question": "Qu'est-ce que signifie « open source » au juste ?",
+        "options": [
+          "Le code est accessible à tous, comme un cadeau qu’on peut réemballer",
+          "C’est un logiciel bloqué derrière un mot de passe",
+          "C’est réservé uniquement aux développeurs experts",
+          "Un logiciel qui ne fonctionne qu'à Noël"
+        ],
+        "correct": 0
       },
       {
-        "question": "Quelle plateforme d'hébergement de code utilise Git et est la plus populaire ?",
-        "options": ["GitLab", "Bitbucket", "GitHub", "SourceForge"],
-        "correct": 2
+        "question": "Quel outil est souvent utilisé pour collaborer sur du code open source ?",
+        "options": ["GitHub", "PowerPoint", "Google Maps", "Netflix"],
+        "correct": 0
       }
     ],
-    "prize": "tux-noel",
+    "prize": "chocolat-noel",
     "passScore": 2
   },
+
   "france-travail-1": {
     "titre": "Quiz Innovation France Travail 🚀💡",
     "questions": [
       {
-        "question": "Dans quel bureau se trouve l'équipe Innovation ?",
+        "question": "Dans quel bureau se cache l’équipe Innovation (indice : ce n° fait un peu... erreur) ?",
         "options": ["Bureau 200", "Bureau 404", "Bureau 101", "Bureau 303"],
         "correct": 1
       },
       {
-        "question": "Quel est l'objectif principal du Département Innovation ?",
+        "question": "Quel est l'objectif principal de l'équipe Innovation ?",
         "options": [
-          "Créer des outils numériques pour faciliter l'accompagnement",
-          "Organiser des fêtes de Noël",
-          "Gérer les réseaux sociaux",
-          "Former les conseillers à Excel"
+          "Trouver de nouvelles idées pour améliorer les services",
+          "Choisir les meilleurs chocolats du calendrier de l’avent",
+          "Installer des décorations de Noël partout",
+          "Former tout le monde au tricot"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Que signifie « innover » dans le contexte de France Travail ?",
+        "options": [
+          "Tester, essayer, expérimenter pour mieux accompagner",
+          "Changer de bureau tous les jours",
+          "Coder un jeu vidéo en 24h",
+          "Créer une photocopieuse qui imprime du chocolat"
         ],
         "correct": 0
       }
     ],
-    "prize": "badge-geek",
+    "prize": "bonbon-noel",
     "passScore": 2
   },
+
   "interview-michael": {
-    "titre": "Quiz Spécial : Interview Équipe 🎤✨",
-    "description": "Ce quiz sera rempli avec les réponses de l'interview d'un membre de l'équipe !",
+    "titre": "Quiz Spécial Michaël & Grist 🎤📊✨",
+    "description": "Un quiz inspiré de l’interview de Michaël Lanio sur son usage de Grist et l’innovation à France Travail.",
     "questions": [
       {
-        "question": "[À COMPLÉTER] Quel est le langage de programmation préféré de notre collègue ?",
-        "options": ["JavaScript", "Python", "Java", "C++"],
+        "question": "Quel rôle occupe Michaël dans l'équipe ?",
+        "options": [
+          "Chef de projet au sein d’Alliance Data",
+          "Dresseur de pingouins open source",
+          "Testeur officiel de chocolat de Noël",
+          "Responsable de la météo du bureau 404"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Pourquoi Michaël et son équipe ont-ils commencé à utiliser Grist début 2025 ?",
+        "options": [
+          "Pour tester des expérimentations avec les MDPH, les EPIDE et le SMA",
+          "Parce qu’il n’y avait plus de place dans Excel",
+          "Pour organiser un tournoi de Sudoku",
+          "Parce que Grist offrait un calendrier de l’avent gratuit"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Quelle fonctionnalité de Grist Michaël utilise-t-il régulièrement ?",
+        "options": [
+          "Les formules Python sur les champs",
+          "La téléportation de données",
+          "Le mode sombre spécial Noël",
+          "La fonction 'faire le café' (toujours en bêta)"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Qu'est-ce que Michaël apprécie particulièrement dans Grist ?",
+        "options": [
+          "Le fait que ce soit open source et soutenu par la DINUM",
+          "La possibilité de lancer des feux d'artifice en cliquant sur une cellule",
+          "Les stickers pingouins intégrés",
+          "Les musiques de Noël automatiques"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Quelle fonctionnalité manque encore à Grist selon Michaël ?",
+        "options": [
+          "Les notifications natives",
+          "Un bouton 'résoudre tous les problèmes'",
+          "La traduction automatique en emojis",
+          "Le mode 'sapin clignotant'"
+        ],
         "correct": 0
       }
     ],
-    "prize": "usb-noel",
-    "passScore": 1
+    "prize": "porte-cle-404",
+    "passScore": 3
   }
 }
-
-
-
-
-
-

@@ -166,7 +166,23 @@
      * @param {number} dayNumber - Numéro du jour
      * @param {string} status - Statut du jour
      */
-    function handleDayClick(dayNumber, status) {
+    async function handleDayClick(dayNumber, status) {
+        // Vérifie si le jour est de type "404"
+        try {
+            const response = await fetch('assets/data/days.json');
+            const data = await response.json();
+            const dayConfig = data.days[dayNumber.toString()];
+            
+            if (dayConfig && dayConfig.type === '404') {
+                // Redirige directement vers la page 404
+                window.location.href = '404.html';
+                return;
+            }
+        } catch (error) {
+            console.warn('Impossible de charger la config du jour, redirection normale', error);
+        }
+        
+        // Redirection normale
         if (status === 'past') {
             showToast('📜 Contenu archivé - Vous consultez un jour passé');
             setTimeout(() => {

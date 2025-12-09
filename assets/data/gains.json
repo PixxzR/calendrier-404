@@ -1,38 +1,22 @@
 {
-  "pingouin": {
-    "nom": "Pingouin Tux Noël",
-    "image": "pingouin.png",
-    "stock": 5,
-    "description": "Un adorable Tux habillé en Père Noël, imprimé en 3D avec amour 🐧🎅"
-  },
-  "tux-noel": {
-    "nom": "Logo Tux Festif",
-    "image": "tux-noel.png",
-    "stock": 3,
-    "description": "Le logo Linux version sapin de Noël, parfait pour les fans d'open source 🎄🐧"
-  },
-  "porte-cles": {
+  "porte-cle-404": {
     "nom": "Porte-clés Bureau 404",
-    "image": "porte-cles.png",
-    "stock": 10,
-    "description": "Porte-clés personnalisé avec le logo du Bureau 404, edition limitée 🔑✨"
+    "image": "porte-cle-404.png",
+    "stock": 5,
+    "description": "Le porte-clés officiel du Bureau 404 : si tu le perds, c’est… une erreur. 🔑❌🎄"
   },
-  "badge-geek": {
-    "nom": "Badge 'I ❤️ Open Source'",
-    "image": "badge-geek.png",
-    "stock": 8,
-    "description": "Badge geek pour afficher fièrement ton amour de l'open source 💚🤓"
+
+  "bonbon-noel": {
+    "nom": "Bonbons de Noël",
+    "image": "bonbon-noel.png",
+    "stock": 5,
+    "description": "Des bonbons au goût magie de Noël. Parfait pour booster ta productivité 🍬✨."
   },
-  "usb-noel": {
-    "nom": "Clé USB 8Go Noël",
-    "image": "usb-noel.png",
-    "stock": 4,
-    "description": "Clé USB 8Go thème Noël, pour transporter tes codes avec style 💾🎄"
+
+  "chocolat-noel": {
+    "nom": "Chocolat de Noël",
+    "image": "chocolat-noel.png",
+    "stock": 5,
+    "description": "Un petit chocolat festif pour réchauffer ton cœur (et ton code) 🍫🎄."
   }
 }
-
-
-
-
-
-

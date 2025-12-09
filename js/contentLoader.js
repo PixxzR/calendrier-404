@@ -434,6 +434,11 @@
                     renderFinalSurprise(dayConfig.message, dayConfig.gif, dayConfig.credits);
                     break;
 
+                case '404':
+                    // Redirige vers la page 404
+                    window.location.href = '../404.html';
+                    break;
+
                 default:
                     throw new Error(`Type de contenu inconnu: ${dayConfig.type}`);
             }
@@ -451,6 +456,9 @@
     };
 
 })(window);
+
+
+
 
 
 

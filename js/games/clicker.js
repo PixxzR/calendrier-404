@@ -14,6 +14,7 @@
     let timerInterval = null;
     let isGameActive = false;
     let prizeId = null;
+    let maxAttempts = null;
 
     /**
      * Initialise le jeu clicker
@@ -41,6 +42,7 @@
         targetClicks = config.target || 100;
         timeRemaining = config.time || 30;
         prizeId = config.prize;
+        maxAttempts = config.maxAttempts || null;
 
         const container = document.getElementById('game-container');
         
@@ -294,12 +296,18 @@
      * Termine le jeu
      * @param {boolean} won - Victoire ou défaite
      */
-    function endGame(won) {
+    async function endGame(won) {
         isGameActive = false;
         clearInterval(timerInterval);
 
         const canvas = document.getElementById('clicker-canvas');
         const ctx = canvas.getContext('2d');
+
+        // Vérifie la disponibilité du gain avant d'attribuer
+        let prizeAvailable = false;
+        if (won && prizeId && window.GameTracker) {
+            prizeAvailable = await window.GameTracker.isPrizeAvailable(prizeId);
+        }
 
         // Enregistre le résultat
         if (window.Auth && window.GameTracker && window.DateCheck) {
@@ -308,7 +316,11 @@
             
             if (currentUser && dayNumber) {
                 const result = won ? 'win' : 'lose';
-                const prize = won ? prizeId : null;
+                // Attribue le gain seulement s'il est disponible
+                const prize = (won && prizeId && prizeAvailable) ? prizeId : null;
+                if (won && prizeId && !prizeAvailable) {
+                    console.warn(`⚠️ Gain "${prizeId}" épuisé`);
+                }
                 window.GameTracker.recordGame(currentUser, dayNumber, 'clicker', result, clickCount, prize);
             }
         }
@@ -331,16 +343,27 @@
             canvas.height / 2 + 30
         );
 
-        // Affiche le bouton reset
-        document.getElementById('reset-button').style.display = 'inline-block';
+        // Affiche le bouton reset seulement si maxAttempts n'est pas 1
+        if (maxAttempts !== 1) {
+            document.getElementById('reset-button').style.display = 'inline-block';
+        }
 
-        // Si victoire, affiche le gain
-        if (won && prizeId) {
+        // Si victoire, affiche le gain seulement s'il est disponible
+        if (won && prizeId && prizeAvailable) {
             setTimeout(() => {
                 if (window.showPrizeModal) {
                     window.showPrizeModal(prizeId);
                 }
             }, 1500);
+        } else if (won && prizeId && !prizeAvailable) {
+            // Affiche un message si le gain est épuisé
+            ctx.fillStyle = '#FF9800';
+            ctx.font = 'bold 24px "Courier New"';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('⚠️ Gain épuisé !', canvas.width / 2, canvas.height / 2 + 60);
+            ctx.font = '16px "Courier New"';
+            ctx.fillText('Le gain est malheureusement épuisé...', canvas.width / 2, canvas.height / 2 + 90);
         }
     }
 
